@@ -16,6 +16,17 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Configure BuildBuddy
+        shell: bash
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        run: |
+          if [[ -n "$BUILDBUDDY_API_KEY" ]]; then
+            printf '\n%s\n' \
+              'build --config=buildbuddy' \
+              "build --remote_header=x-buildbuddy-api-key=$BUILDBUDDY_API_KEY" \
+              "build --bes_header=x-buildbuddy-api-key=$BUILDBUDDY_API_KEY" >> .bazelrc
+          fi
       - name: Xcode version
         run: sudo xcode-select -s /Applications/Xcode_26.5.app
       - run: USE_BAZEL_VERSION=8.x bazelisk test //...

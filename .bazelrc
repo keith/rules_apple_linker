@@ -7,8 +7,11 @@ build --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
 # TODO: Remove once lld ignores this
 build --features=-no_warn_duplicate_libraries
 
-build --remote_cache=grpcs://remote.buildbuddy.io
-build --remote_timeout=3600
+build:buildbuddy --remote_cache=grpcs://remote.buildbuddy.io
+build:buildbuddy --remote_timeout=3600
+build:buildbuddy --bes_backend=grpcs://remote.buildbuddy.io
+build:buildbuddy --bes_results_url=https://app.buildbuddy.io/invocation/
+build:buildbuddy --build_metadata=ROLE=CI
 
 build --enable_platform_specific_config
 build:macos --apple_crosstool_top=@local_config_apple_cc//:toolchain
