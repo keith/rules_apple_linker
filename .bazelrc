@@ -12,6 +12,10 @@ build:buildbuddy --remote_timeout=3600
 build:buildbuddy --bes_backend=grpcs://remote.buildbuddy.io
 build:buildbuddy --bes_results_url=https://app.buildbuddy.io/invocation/
 build:buildbuddy --build_metadata=ROLE=CI
+build:buildbuddy --build_metadata=VISIBILITY=PUBLIC
+build:buildbuddy --remote_cache_compression
+build:buildbuddy --experimental_remote_downloader=grpcs://remote.buildbuddy.io
+build:buildbuddy --experimental_remote_downloader_local_fallback
 
 build --enable_platform_specific_config
 build:macos --apple_crosstool_top=@local_config_apple_cc//:toolchain
